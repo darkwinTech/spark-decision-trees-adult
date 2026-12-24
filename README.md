@@ -38,7 +38,7 @@ flowchart TD
     W1 --> T1["Tune, train, test"]
     W2 --> T2["Tune, train, test"]
     W3 --> T3["Tune, train, test"]
-    W1 & W2 & W3 --> U["Union of the workers' splits"]
+    W1 & W2 & W3 --> U["Union of all<br/>splits"]
     U --> T0["Tune, train, test<br/>(centralized)"]
     T0 & T1 & T2 & T3 --> E["Compare"]
 ```
