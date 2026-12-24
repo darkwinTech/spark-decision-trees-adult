@@ -1,0 +1,10 @@
+item,value
+raw_rows,48842
+rows_with_missing,3620
+missing_workclass,2799
+missing_occupation,2809
+missing_native_country,857
+duplicates_removed,47
+clean_rows,45175
+class_<=50K,33973
+class_>50K,11202

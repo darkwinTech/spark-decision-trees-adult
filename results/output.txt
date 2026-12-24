@@ -1,0 +1,114 @@
+Spark 4.0.1, master local[4]
+Input files       : data/adult.data, data/adult.test
+
+=== 1. Data ===
+Raw rows          : 48,842
+Rows with '?'     : 3,620 (workclass 2,799, occupation 2,809, native_country 857) -> removed
+Duplicates removed: 47
+Clean rows        : 45,175
+Features (12)     : numeric ['age', 'education_num', 'capital_gain', 'capital_loss', 'hours_per_week']; categorical ['workclass', 'marital_status', 'occupation', 'relationship', 'race', 'sex', 'native_country']
+Target            : <=50K 33,973 (75.2%), >50K 11,202 (24.8%)
+
+=== 2. Workers and splits ===
+worker split   rows   >50K   age hours   edu  male married capgain>0
+     1 train 10,541  24.8%  38.5  41.1 10.11 67.8%   46.8%      8.5%
+     1   val  2,258  24.8%  38.4  40.8 10.10 67.3%   46.6%      7.7%
+     1  test  2,259  24.8%  38.7  41.1 10.10 68.3%   45.9%      8.3%
+     2 train 10,541  24.8%  38.6  41.0 10.13 67.5%   46.5%      8.0%
+     2   val  2,258  24.8%  38.0  40.9 10.05 67.4%   45.1%      8.6%
+     2  test  2,259  24.8%  38.6  40.7 10.12 64.7%   46.0%      8.3%
+     3 train 10,541  24.8%  38.8  40.7 10.10 67.5%   47.2%      8.8%
+     3   val  2,259  24.8%  38.7  41.1 10.21 69.3%   47.2%      7.9%
+     3  test  2,259  24.8%  38.2  40.9 10.16 66.8%   45.4%      9.0%
+Rows in more than one worker/split: 0
+
+=== 3. Models (same grid, same tuning rule, same metrics for every model) ===
+Grid: impurity ['gini', 'entropy'] x minInstancesPerNode [1, 20] x maxDepth [4, 6, 8, 10, 12, 15, 20], maxBins 64; selection by validation macro F1
+
+--- Worker 1 ---
+Rows              : train 10,541 | validation 2,258 | test 2,259 | total 15,058
+Selected          : impurity=gini, maxDepth=12, minInstancesPerNode=1 (validation macro F1 0.7629, accuracy 0.8357)
+Tree              : depth 12, 569 nodes
+Training time     : 0.526 s (median of 3: 0.556, 0.526, 0.519)
+Test              : accuracy 0.8433 | precision 0.7978 | recall 0.7623 | F1 0.7771   (macro)
+Test, class >50K  : precision 0.7201 | recall 0.6018 | F1 0.6556
+Confusion matrix  : [[TN 1568, FP 131], [FN 223, TP 337]]
+
+--- Worker 2 ---
+Rows              : train 10,541 | validation 2,258 | test 2,259 | total 15,058
+Selected          : impurity=gini, maxDepth=8, minInstancesPerNode=1 (validation macro F1 0.8019, accuracy 0.8552)
+Tree              : depth 8, 145 nodes
+Training time     : 0.440 s (median of 3: 0.455, 0.424, 0.440)
+Test              : accuracy 0.8406 | precision 0.7870 | recall 0.7821 | F1 0.7845   (macro)
+Test, class >50K  : precision 0.6832 | recall 0.6661 | F1 0.6745
+Confusion matrix  : [[TN 1526, FP 173], [FN 187, TP 373]]
+
+--- Worker 3 ---
+Rows              : train 10,541 | validation 2,259 | test 2,259 | total 15,059
+Selected          : impurity=gini, maxDepth=20, minInstancesPerNode=20 (validation macro F1 0.7958, accuracy 0.8579)
+Tree              : depth 19, 147 nodes
+Training time     : 0.818 s (median of 3: 0.807, 0.818, 0.865)
+Test              : accuracy 0.8420 | precision 0.7996 | recall 0.7525 | F1 0.7709   (macro)
+Test, class >50K  : precision 0.7302 | recall 0.5750 | F1 0.6434
+Confusion matrix  : [[TN 1580, FP 119], [FN 238, TP 322]]
+
+--- Centralized DT ---
+Rows              : train 31,623 | validation 6,775 | test 6,777 | total 45,175
+Selected          : impurity=entropy, maxDepth=15, minInstancesPerNode=20 (validation macro F1 0.7957, accuracy 0.8583)
+Tree              : depth 15, 211 nodes
+Training time     : 0.674 s (median of 3: 0.763, 0.674, 0.643)
+Test              : accuracy 0.8526 | precision 0.8148 | recall 0.7695 | F1 0.7877   (macro)
+Test, class >50K  : precision 0.7520 | recall 0.6048 | F1 0.6704
+Confusion matrix  : [[TN 4762, FP 335], [FN 664, TP 1016]]
+
+=== 4. Comparison (test sets; precision / recall / F1 are macro averages) ===
+Metric                          Centralized DT        Worker 1        Worker 2        Worker 3  Worker average
+Dataset size (train+val+test)           45,175          15,058          15,058          15,059          15,058
+Training set size                       31,623          10,541          10,541          10,541          10,541
+Accuracy                                0.8526          0.8433          0.8406          0.8420          0.8420
+Precision                               0.8148          0.7978          0.7870          0.7996          0.7948
+Recall                                  0.7695          0.7623          0.7821          0.7525          0.7656
+F1-score                                0.7877          0.7771          0.7845          0.7709          0.7775
+Training time (s)                        0.674           0.526           0.440           0.818           0.595
+Sum of worker training times: 1.784 s (sequential); slowest worker: 0.818 s (if run in parallel)
+
+=== 5. Cross-evaluation on identical test sets ===
+Worker 1 test set : worker model acc 0.8433 / F1 0.7771 | centralized model acc 0.8490 / F1 0.7809
+Full test set      : Worker 1 model acc 0.8426 / F1 0.7754 | centralized model acc 0.8526 / F1 0.7877
+Worker 2 test set : worker model acc 0.8406 / F1 0.7845 | centralized model acc 0.8588 / F1 0.7979
+Full test set      : Worker 2 model acc 0.8400 / F1 0.7808 | centralized model acc 0.8526 / F1 0.7877
+Worker 3 test set : worker model acc 0.8420 / F1 0.7709 | centralized model acc 0.8499 / F1 0.7843
+Full test set      : Worker 3 model acc 0.8451 / F1 0.7753 | centralized model acc 0.8526 / F1 0.7877
+
+=== 6. Feature importance ===
+feature           Centralized DT        Worker 1        Worker 2        Worker 3
+marital_status             0.404           0.326           0.421           0.381
+education_num              0.204           0.209           0.221           0.231
+capital_gain               0.200           0.173           0.188           0.195
+age                        0.065           0.077           0.040           0.053
+capital_loss               0.055           0.065           0.064           0.047
+occupation                 0.032           0.055           0.029           0.041
+hours_per_week             0.025           0.046           0.013           0.028
+workclass                  0.007           0.019           0.011           0.013
+native_country             0.005           0.016           0.012           0.009
+sex                        0.003           0.004           0.000           0.002
+relationship               0.001           0.005           0.001           0.000
+race                       0.001           0.004           0.000           0.000
+
+First levels of the centralized tree:
+    If (marital_status in {Never-married, Divorced, Separated, Widowed, Married-spouse-absent, Married-AF-spouse})
+     If (capital_gain <= 7565.5)
+      If (education_num <= 12.5)
+       If (age <= 28.5)
+        Predict: <=50K
+       Else (age > 28.5)
+        If (hours_per_week <= 40.5)
+         Predict: <=50K
+        Else (hours_per_week > 40.5)
+         If (capital_loss <= 2218.0)
+          Predict: <=50K
+         Else (capital_loss > 2218.0)
+          Predict: >50K
+      Else (education_num > 12.5)
+
+Outputs written to /home/aleen/hw4-ics474-aleen/results/

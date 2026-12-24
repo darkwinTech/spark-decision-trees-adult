@@ -1,0 +1,8 @@
+Metric,Centralized DT,Worker 1,Worker 2,Worker 3,Worker average
+Dataset size (train+val+test),45175,15058,15058,15059,15058
+Training set size,31623,10541,10541,10541,10541
+Accuracy,0.8526,0.8433,0.8406,0.842,0.842
+Precision,0.8148,0.7978,0.787,0.7996,0.7948
+Recall,0.7695,0.7623,0.7821,0.7525,0.7656
+F1-score,0.7877,0.7771,0.7845,0.7709,0.7775
+Training time (s),0.674,0.526,0.44,0.818,0.595

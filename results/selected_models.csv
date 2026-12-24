@@ -1,0 +1,5 @@
+model,impurity,maxDepth,minInstancesPerNode,val_macro_f1,val_accuracy,tree_depth,tree_nodes,train_time_median_s,train_times_s
+Centralized DT,entropy,15,20,0.7957,0.8583,15,211,0.674,0.763 0.674 0.643
+Worker 1,gini,12,1,0.7629,0.8357,12,569,0.526,0.556 0.526 0.519
+Worker 2,gini,8,1,0.8019,0.8552,8,145,0.44,0.455 0.424 0.440
+Worker 3,gini,20,20,0.7958,0.8579,19,147,0.818,0.807 0.818 0.865

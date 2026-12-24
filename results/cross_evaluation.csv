@@ -1,0 +1,4 @@
+worker,worker_model_acc_on_own_test,central_model_acc_on_same_test,worker_model_f1_on_own_test,central_model_f1_on_same_test,worker_model_acc_on_full_test,worker_model_f1_on_full_test
+Worker 1,0.8433,0.849,0.7771,0.7809,0.8426,0.7754
+Worker 2,0.8406,0.8588,0.7845,0.7979,0.84,0.7808
+Worker 3,0.842,0.8499,0.7709,0.7843,0.8451,0.7753

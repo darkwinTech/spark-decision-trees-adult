@@ -1,0 +1,854 @@
+Worker 1: depth 12, 569 nodes
+  If (marital_status in {Never-married, Divorced, Separated, Widowed, Married-spouse-absent, Married-AF-spouse})
+   If (capital_gain <= 8151.0)
+    If (education_num <= 14.5)
+     If (capital_loss <= 2358.0)
+      If (education_num <= 12.5)
+       If (age <= 39.5)
+        If (hours_per_week <= 58.5)
+         If (capital_loss <= 2205.5)
+          If (age <= 27.5)
+           If (race in {White, Black, Amer-Indian-Eskimo, Other})
+            Predict: <=50K
+           Else (race not in {White, Black, Amer-Indian-Eskimo, Other})
+            If (workclass in {Private, Local-gov, State-gov})
+             Predict: <=50K
+            Else (workclass not in {Private, Local-gov, State-gov})
+             If (age <= 21.5)
+              Predict: <=50K
+             Else (age > 21.5)
+              Predict: >50K
+          Else (age > 27.5)
+           Predict: <=50K
+         Else (capital_loss > 2205.5)
+          If (capital_loss <= 2234.5)
+           Predict: >50K
+          Else (capital_loss > 2234.5)
+           Predict: <=50K
+        Else (hours_per_week > 58.5)
+         If (occupation in {Craft-repair, Prof-specialty, Sales, Adm-clerical, Other-service, Machine-op-inspct, Transport-moving, Handlers-cleaners, Farming-fishing, Tech-support, Protective-serv})
+          If (occupation in {Craft-repair, Sales, Adm-clerical, Other-service, Machine-op-inspct, Handlers-cleaners, Tech-support})
+           Predict: <=50K
+          Else (occupation not in {Craft-repair, Sales, Adm-clerical, Other-service, Machine-op-inspct, Handlers-cleaners, Tech-support})
+           If (sex in {Female})
+            Predict: >50K
+           Else (sex not in {Female})
+            Predict: <=50K
+         Else (occupation not in {Craft-repair, Prof-specialty, Sales, Adm-clerical, Other-service, Machine-op-inspct, Transport-moving, Handlers-cleaners, Farming-fishing, Tech-support, Protective-serv})
+          If (education_num <= 9.5)
+           If (age <= 21.5)
+            Predict: <=50K
+           Else (age > 21.5)
+            Predict: >50K
+          Else (education_num > 9.5)
+           Predict: <=50K
+       Else (age > 39.5)
+        If (capital_gain <= 4668.5)
+         If (hours_per_week <= 45.5)
+          If (capital_loss <= 2205.5)
+           If (occupation in {Craft-repair, Prof-specialty, Sales, Adm-clerical, Other-service, Machine-op-inspct, Transport-moving, Handlers-cleaners, Farming-fishing, Tech-support, Protective-serv, Priv-house-serv})
+            If (capital_loss <= 1507.0)
+             Predict: <=50K
+            Else (capital_loss > 1507.0)
+             If (capital_loss <= 1568.5)
+              Predict: >50K
+             Else (capital_loss > 1568.5)
+              Predict: <=50K
+           Else (occupation not in {Craft-repair, Prof-specialty, Sales, Adm-clerical, Other-service, Machine-op-inspct, Transport-moving, Handlers-cleaners, Farming-fishing, Tech-support, Protective-serv, Priv-house-serv})
+            Predict: <=50K
+          Else (capital_loss > 2205.5)
+           If (education_num <= 3.5)
+            Predict: <=50K
+           Else (education_num > 3.5)
+            If (workclass in {Federal-gov})
+             Predict: <=50K
+            Else (workclass not in {Federal-gov})
+             Predict: >50K
+         Else (hours_per_week > 45.5)
+          If (occupation in {Prof-specialty, Adm-clerical, Other-service, Machine-op-inspct, Handlers-cleaners, Farming-fishing, Priv-house-serv})
+           If (workclass in {Private, Self-emp-not-inc, Local-gov, Federal-gov, Without-pay})
+            If (age <= 63.5)
+             Predict: <=50K
+            Else (age > 63.5)
+             If (education_num <= 10.5)
+              Predict: <=50K
+             Else (education_num > 10.5)
+              Predict: >50K
+           Else (workclass not in {Private, Self-emp-not-inc, Local-gov, Federal-gov, Without-pay})
+            If (sex in {Female})
+             Predict: <=50K
+            Else (sex not in {Female})
+             Predict: >50K
+          Else (occupation not in {Prof-specialty, Adm-clerical, Other-service, Machine-op-inspct, Handlers-cleaners, Farming-fishing, Priv-house-serv})
+           If (hours_per_week <= 82.5)
+            Predict: <=50K
+           Else (hours_per_week > 82.5)
+            Predict: >50K
+        Else (capital_gain > 4668.5)
+         If (occupation in {Craft-repair, Other-service, Farming-fishing})
+          If (age <= 40.5)
+           Predict: >50K
+          Else (age > 40.5)
+           Predict: <=50K
+         Else (occupation not in {Craft-repair, Other-service, Farming-fishing})
+          If (race in {Other})
+           Predict: <=50K
+          Else (race not in {Other})
+           Predict: >50K
+      Else (education_num > 12.5)
+       If (age <= 34.5)
+        If (hours_per_week <= 65.5)
+         If (hours_per_week <= 46.5)
+          If (capital_loss <= 2001.5)
+           If (native_country in {Mexico, Philippines, Germany, Cuba, Canada, India, England, Poland, Jamaica, China, Guatemala, South, Vietnam, Japan, Taiwan, Iran, Hong, Scotland})
+            If (native_country in {Mexico, Philippines, Germany, Cuba, Canada, India, England, Poland, Jamaica, China, Guatemala, South, Vietnam, Japan, Taiwan, Hong, Scotland})
+             Predict: <=50K
+            Else (native_country not in {Mexico, Philippines, Germany, Cuba, Canada, India, England, Poland, Jamaica, China, Guatemala, South, Vietnam, Japan, Taiwan, Hong, Scotland})
+             Predict: >50K
+           Else (native_country not in {Mexico, Philippines, Germany, Cuba, Canada, India, England, Poland, Jamaica, China, Guatemala, South, Vietnam, Japan, Taiwan, Iran, Hong, Scotland})
+            Predict: <=50K
+          Else (capital_loss > 2001.5)
+           If (capital_loss <= 2298.5)
+            Predict: >50K
+           Else (capital_loss > 2298.5)
+            Predict: <=50K
+         Else (hours_per_week > 46.5)
+          If (age <= 28.5)
+           If (workclass in {Private, Local-gov, State-gov, Self-emp-inc})
+            Predict: <=50K
+           Else (workclass not in {Private, Local-gov, State-gov, Self-emp-inc})
+            If (age <= 27.5)
+             Predict: <=50K
+            Else (age > 27.5)
+             If (occupation in {Prof-specialty, Sales})
+              Predict: <=50K
+             Else (occupation not in {Prof-specialty, Sales})
+              Predict: >50K
+          Else (age > 28.5)
+           If (occupation in {Craft-repair, Prof-specialty, Exec-managerial, Machine-op-inspct, Farming-fishing, Tech-support, Protective-serv, Priv-house-serv})
+            If (marital_status in {Divorced, Married-AF-spouse})
+             If (hours_per_week <= 50.5)
+              Predict: >50K
+             Else (hours_per_week > 50.5)
+              Predict: <=50K
+            Else (marital_status not in {Divorced, Married-AF-spouse})
+             Predict: <=50K
+           Else (occupation not in {Craft-repair, Prof-specialty, Exec-managerial, Machine-op-inspct, Farming-fishing, Tech-support, Protective-serv, Priv-house-serv})
+            If (age <= 32.5)
+             If (age <= 29.5)
+              Predict: >50K
+             Else (age > 29.5)
+              Predict: <=50K
+            Else (age > 32.5)
+             Predict: >50K
+        Else (hours_per_week > 65.5)
+         If (age <= 29.5)
+          If (age <= 26.5)
+           Predict: >50K
+          Else (age > 26.5)
+           Predict: <=50K
+         Else (age > 29.5)
+          Predict: >50K
+       Else (age > 34.5)
+        If (capital_gain <= 4668.5)
+         If (occupation in {Craft-repair, Adm-clerical, Machine-op-inspct, Transport-moving, Handlers-cleaners, Farming-fishing, Tech-support, Priv-house-serv})
+          If (age <= 67.5)
+           If (hours_per_week <= 80.5)
+            If (hours_per_week <= 24.5)
+             If (marital_status in {Divorced, Widowed})
+              Predict: <=50K
+             Else (marital_status not in {Divorced, Widowed})
+              Predict: >50K
+            Else (hours_per_week > 24.5)
+             Predict: <=50K
+           Else (hours_per_week > 80.5)
+            Predict: >50K
+          Else (age > 67.5)
+           Predict: >50K
+         Else (occupation not in {Craft-repair, Adm-clerical, Machine-op-inspct, Transport-moving, Handlers-cleaners, Farming-fishing, Tech-support, Priv-house-serv})
+          If (sex in {Female})
+           If (hours_per_week <= 43.5)
+            If (age <= 42.5)
+             If (race in {White, Black, Other})
+              Predict: <=50K
+             Else (race not in {White, Black, Other})
+              Predict: >50K
+            Else (age > 42.5)
+             Predict: <=50K
+           Else (hours_per_week > 43.5)
+            If (workclass in {Self-emp-not-inc, Local-gov})
+             If (race in {White, Black, Asian-Pac-Islander})
+              Predict: <=50K
+             Else (race not in {White, Black, Asian-Pac-Islander})
+              Predict: >50K
+            Else (workclass not in {Self-emp-not-inc, Local-gov})
+             Predict: <=50K
+          Else (sex not in {Female})
+           If (workclass in {Self-emp-not-inc, Local-gov, State-gov, Federal-gov})
+            If (education_num <= 13.5)
+             Predict: <=50K
+            Else (education_num > 13.5)
+             If (age <= 48.5)
+              Predict: <=50K
+             Else (age > 48.5)
+              Predict: >50K
+           Else (workclass not in {Self-emp-not-inc, Local-gov, State-gov, Federal-gov})
+            If (capital_loss <= 1507.0)
+             Predict: <=50K
+            Else (capital_loss > 1507.0)
+             Predict: >50K
+        Else (capital_gain > 4668.5)
+         If (age <= 49.5)
+          Predict: >50K
+         Else (age > 49.5)
+          Predict: <=50K
+     Else (capital_loss > 2358.0)
+      If (age <= 60.5)
+       If (occupation in {Adm-clerical})
+        Predict: <=50K
+       Else (occupation not in {Adm-clerical})
+        Predict: >50K
+      Else (age > 60.5)
+       Predict: <=50K
+    Else (education_num > 14.5)
+     If (age <= 28.5)
+      If (native_country in {United-States, Canada, India})
+       Predict: <=50K
+      Else (native_country not in {United-States, Canada, India})
+       Predict: >50K
+     Else (age > 28.5)
+      If (relationship in {Own-child, Unmarried, Other-relative})
+       If (hours_per_week <= 43.5)
+        Predict: <=50K
+       Else (hours_per_week > 43.5)
+        If (age <= 41.5)
+         Predict: <=50K
+        Else (age > 41.5)
+         If (hours_per_week <= 61.0)
+          Predict: >50K
+         Else (hours_per_week > 61.0)
+          Predict: <=50K
+      Else (relationship not in {Own-child, Unmarried, Other-relative})
+       If (occupation in {Farming-fishing, Tech-support})
+        Predict: <=50K
+       Else (occupation not in {Farming-fishing, Tech-support})
+        If (capital_loss <= 161.5)
+         If (marital_status in {Divorced, Separated, Widowed})
+          If (workclass in {Local-gov, State-gov})
+           Predict: <=50K
+          Else (workclass not in {Local-gov, State-gov})
+           If (age <= 64.5)
+            If (age <= 51.5)
+             Predict: >50K
+            Else (age > 51.5)
+             If (age <= 53.5)
+              Predict: <=50K
+             Else (age > 53.5)
+              Predict: >50K
+           Else (age > 64.5)
+            If (age <= 65.5)
+             Predict: <=50K
+            Else (age > 65.5)
+             Predict: >50K
+         Else (marital_status not in {Divorced, Separated, Widowed})
+          If (age <= 52.5)
+           If (age <= 42.5)
+            If (education_num <= 15.5)
+             If (hours_per_week <= 50.5)
+              Predict: <=50K
+             Else (hours_per_week > 50.5)
+              Predict: >50K
+            Else (education_num > 15.5)
+             If (workclass in {Private, State-gov, Self-emp-inc, Federal-gov})
+              Predict: <=50K
+             Else (workclass not in {Private, State-gov, Self-emp-inc, Federal-gov})
+              Predict: >50K
+           Else (age > 42.5)
+            Predict: >50K
+          Else (age > 52.5)
+           If (workclass in {Private, Self-emp-not-inc, Local-gov})
+            If (occupation in {Prof-specialty})
+             Predict: <=50K
+            Else (occupation not in {Prof-specialty})
+             Predict: >50K
+           Else (workclass not in {Private, Self-emp-not-inc, Local-gov})
+            Predict: >50K
+        Else (capital_loss > 161.5)
+         Predict: >50K
+   Else (capital_gain > 8151.0)
+    If (age <= 18.5)
+     Predict: <=50K
+    Else (age > 18.5)
+     Predict: >50K
+  Else (marital_status not in {Never-married, Divorced, Separated, Widowed, Married-spouse-absent, Married-AF-spouse})
+   If (education_num <= 12.5)
+    If (capital_gain <= 4082.5)
+     If (education_num <= 7.5)
+      If (hours_per_week <= 56.5)
+       If (capital_loss <= 1737.5)
+        If (hours_per_week <= 49.5)
+         If (age <= 37.5)
+          If (workclass in {Private, Local-gov, State-gov, Self-emp-inc, Federal-gov})
+           Predict: <=50K
+          Else (workclass not in {Private, Local-gov, State-gov, Self-emp-inc, Federal-gov})
+           If (age <= 29.5)
+            If (age <= 27.5)
+             Predict: <=50K
+            Else (age > 27.5)
+             Predict: >50K
+           Else (age > 29.5)
+            Predict: <=50K
+         Else (age > 37.5)
+          If (age <= 38.5)
+           If (capital_gain <= 297.0)
+            If (hours_per_week <= 40.5)
+             Predict: <=50K
+            Else (hours_per_week > 40.5)
+             Predict: >50K
+           Else (capital_gain > 297.0)
+            Predict: >50K
+          Else (age > 38.5)
+           If (education_num <= 6.5)
+            Predict: <=50K
+           Else (education_num > 6.5)
+            If (occupation in {Craft-repair, Machine-op-inspct, Transport-moving, Handlers-cleaners, Farming-fishing, Tech-support})
+             Predict: <=50K
+            Else (occupation not in {Craft-repair, Machine-op-inspct, Transport-moving, Handlers-cleaners, Farming-fishing, Tech-support})
+             If (age <= 59.5)
+              Predict: <=50K
+             Else (age > 59.5)
+              Predict: >50K
+        Else (hours_per_week > 49.5)
+         If (sex in {Female})
+          Predict: >50K
+         Else (sex not in {Female})
+          If (age <= 56.5)
+           If (occupation in {Exec-managerial, Other-service, Machine-op-inspct, Handlers-cleaners})
+            Predict: <=50K
+           Else (occupation not in {Exec-managerial, Other-service, Machine-op-inspct, Handlers-cleaners})
+            If (age <= 55.5)
+             If (relationship in {Own-child})
+              Predict: >50K
+             Else (relationship not in {Own-child})
+              Predict: <=50K
+            Else (age > 55.5)
+             Predict: >50K
+          Else (age > 56.5)
+           Predict: <=50K
+       Else (capital_loss > 1737.5)
+        If (capital_loss <= 1923.0)
+         If (education_num <= 3.5)
+          Predict: <=50K
+         Else (education_num > 3.5)
+          Predict: >50K
+        Else (capital_loss > 1923.0)
+         Predict: <=50K
+      Else (hours_per_week > 56.5)
+       If (age <= 62.5)
+        If (occupation in {Adm-clerical, Other-service, Handlers-cleaners, Farming-fishing, Tech-support, Protective-serv})
+         Predict: <=50K
+        Else (occupation not in {Adm-clerical, Other-service, Handlers-cleaners, Farming-fishing, Tech-support, Protective-serv})
+         If (age <= 40.5)
+          If (education_num <= 6.5)
+           Predict: <=50K
+          Else (education_num > 6.5)
+           If (age <= 24.5)
+            If (age <= 22.5)
+             Predict: >50K
+            Else (age > 22.5)
+             Predict: <=50K
+           Else (age > 24.5)
+            Predict: >50K
+         Else (age > 40.5)
+          If (hours_per_week <= 67.5)
+           If (age <= 57.5)
+            Predict: >50K
+           Else (age > 57.5)
+            If (age <= 58.5)
+             Predict: <=50K
+            Else (age > 58.5)
+             Predict: >50K
+          Else (hours_per_week > 67.5)
+           Predict: <=50K
+       Else (age > 62.5)
+        Predict: >50K
+     Else (education_num > 7.5)
+      If (capital_loss <= 1740.5)
+       If (occupation in {Other-service, Machine-op-inspct, Handlers-cleaners, Farming-fishing, Protective-serv, Priv-house-serv, Armed-Forces})
+        If (age <= 35.5)
+         If (occupation in {Other-service, Machine-op-inspct, Handlers-cleaners, Farming-fishing, Armed-Forces})
+          If (hours_per_week <= 75.5)
+           If (hours_per_week <= 19.5)
+            If (age <= 31.5)
+             Predict: <=50K
+            Else (age > 31.5)
+             Predict: >50K
+           Else (hours_per_week > 19.5)
+            Predict: <=50K
+          Else (hours_per_week > 75.5)
+           If (hours_per_week <= 84.5)
+            If (age <= 27.5)
+             If (education_num <= 9.5)
+              Predict: >50K
+             Else (education_num > 9.5)
+              Predict: <=50K
+            Else (age > 27.5)
+             Predict: >50K
+           Else (hours_per_week > 84.5)
+            Predict: <=50K
+         Else (occupation not in {Other-service, Machine-op-inspct, Handlers-cleaners, Farming-fishing, Armed-Forces})
+          If (workclass in {Private, State-gov})
+           If (hours_per_week <= 45.5)
+            Predict: <=50K
+           Else (hours_per_week > 45.5)
+            If (age <= 30.5)
+             Predict: >50K
+            Else (age > 30.5)
+             Predict: <=50K
+          Else (workclass not in {Private, State-gov})
+           If (age <= 29.5)
+            If (age <= 21.5)
+             Predict: <=50K
+            Else (age > 21.5)
+             Predict: >50K
+           Else (age > 29.5)
+            If (race in {Other})
+             Predict: >50K
+            Else (race not in {Other})
+             Predict: <=50K
+        Else (age > 35.5)
+         If (hours_per_week <= 37.5)
+          If (age <= 39.5)
+           If (age <= 37.5)
+            If (age <= 36.5)
+             Predict: <=50K
+            Else (age > 36.5)
+             If (education_num <= 9.5)
+              Predict: >50K
+             Else (education_num > 9.5)
+              Predict: <=50K
+           Else (age > 37.5)
+            If (hours_per_week <= 20.5)
+             Predict: >50K
+            Else (hours_per_week > 20.5)
+             Predict: <=50K
+          Else (age > 39.5)
+           If (education_num <= 10.5)
+            If (occupation in {Other-service, Machine-op-inspct, Farming-fishing, Protective-serv, Priv-house-serv})
+             Predict: <=50K
+            Else (occupation not in {Other-service, Machine-op-inspct, Farming-fishing, Protective-serv, Priv-house-serv})
+             If (age <= 48.5)
+              Predict: >50K
+             Else (age > 48.5)
+              Predict: <=50K
+           Else (education_num > 10.5)
+            If (age <= 57.5)
+             Predict: <=50K
+            Else (age > 57.5)
+             Predict: >50K
+         Else (hours_per_week > 37.5)
+          If (native_country in {Mexico, El-Salvador, Puerto-Rico, England, Italy, Jamaica, Guatemala, Vietnam, Haiti, Iran, Peru, Thailand, Scotland})
+           Predict: <=50K
+          Else (native_country not in {Mexico, El-Salvador, Puerto-Rico, England, Italy, Jamaica, Guatemala, Vietnam, Haiti, Iran, Peru, Thailand, Scotland})
+           If (workclass in {Self-emp-not-inc, State-gov, Self-emp-inc, Federal-gov})
+            If (capital_gain <= 1416.5)
+             If (native_country in {Philippines})
+              Predict: >50K
+             Else (native_country not in {Philippines})
+              Predict: <=50K
+            Else (capital_gain > 1416.5)
+             If (capital_gain <= 3120.0)
+              Predict: >50K
+             Else (capital_gain > 3120.0)
+              Predict: <=50K
+           Else (workclass not in {Self-emp-not-inc, State-gov, Self-emp-inc, Federal-gov})
+            If (hours_per_week <= 50.5)
+             Predict: <=50K
+            Else (hours_per_week > 50.5)
+             If (occupation in {Machine-op-inspct, Handlers-cleaners})
+              Predict: <=50K
+             Else (occupation not in {Machine-op-inspct, Handlers-cleaners})
+              Predict: >50K
+       Else (occupation not in {Other-service, Machine-op-inspct, Handlers-cleaners, Farming-fishing, Protective-serv, Priv-house-serv, Armed-Forces})
+        If (age <= 31.5)
+         If (age <= 24.5)
+          If (hours_per_week <= 48.5)
+           If (relationship in {Husband, Own-child, Other-relative})
+            Predict: <=50K
+           Else (relationship not in {Husband, Own-child, Other-relative})
+            If (age <= 23.5)
+             Predict: <=50K
+            Else (age > 23.5)
+             If (occupation in {Adm-clerical})
+              Predict: <=50K
+             Else (occupation not in {Adm-clerical})
+              Predict: >50K
+          Else (hours_per_week > 48.5)
+           If (education_num <= 9.5)
+            Predict: >50K
+           Else (education_num > 9.5)
+            Predict: <=50K
+         Else (age > 24.5)
+          If (capital_gain <= 2896.0)
+           If (education_num <= 9.5)
+            If (hours_per_week <= 11.5)
+             Predict: >50K
+            Else (hours_per_week > 11.5)
+             Predict: <=50K
+           Else (education_num > 9.5)
+            Predict: <=50K
+          Else (capital_gain > 2896.0)
+           If (capital_gain <= 3120.0)
+            Predict: >50K
+           Else (capital_gain > 3120.0)
+            Predict: <=50K
+        Else (age > 31.5)
+         If (education_num <= 9.5)
+          If (hours_per_week <= 49.5)
+           If (native_country in {Mexico, Philippines, India, Puerto-Rico, Jamaica, South, Columbia, Haiti, Portugal, Nicaragua, Hong, Hungary, Trinadad&Tobago})
+            Predict: <=50K
+           Else (native_country not in {Mexico, Philippines, India, Puerto-Rico, Jamaica, South, Columbia, Haiti, Portugal, Nicaragua, Hong, Hungary, Trinadad&Tobago})
+            If (native_country in {Germany, Cuba, Canada, El-Salvador, England, Poland, Italy, China, Vietnam, Cambodia})
+             If (hours_per_week <= 30.5)
+              Predict: <=50K
+             Else (hours_per_week > 30.5)
+              Predict: >50K
+            Else (native_country not in {Germany, Cuba, Canada, El-Salvador, England, Poland, Italy, China, Vietnam, Cambodia})
+             Predict: <=50K
+          Else (hours_per_week > 49.5)
+           If (hours_per_week <= 75.5)
+            If (native_country in {Mexico, Philippines, India, Dominican-Republic, Italy, China, South, Greece})
+             If (occupation in {Craft-repair})
+              Predict: <=50K
+             Else (occupation not in {Craft-repair})
+              Predict: >50K
+            Else (native_country not in {Mexico, Philippines, India, Dominican-Republic, Italy, China, South, Greece})
+             Predict: <=50K
+           Else (hours_per_week > 75.5)
+            If (occupation in {Craft-repair, Transport-moving})
+             Predict: <=50K
+            Else (occupation not in {Craft-repair, Transport-moving})
+             If (workclass in {Private, Self-emp-not-inc})
+              Predict: <=50K
+             Else (workclass not in {Private, Self-emp-not-inc})
+              Predict: >50K
+         Else (education_num > 9.5)
+          If (occupation in {Craft-repair, Prof-specialty, Sales, Adm-clerical, Transport-moving, Tech-support})
+           If (hours_per_week <= 37.5)
+            If (sex in {Male})
+             If (capital_gain <= 2857.0)
+              Predict: <=50K
+             Else (capital_gain > 2857.0)
+              Predict: >50K
+            Else (sex not in {Male})
+             If (age <= 52.5)
+              Predict: >50K
+             Else (age > 52.5)
+              Predict: <=50K
+           Else (hours_per_week > 37.5)
+            If (age <= 43.5)
+             Predict: <=50K
+            Else (age > 43.5)
+             If (age <= 63.5)
+              Predict: >50K
+             Else (age > 63.5)
+              Predict: <=50K
+          Else (occupation not in {Craft-repair, Prof-specialty, Sales, Adm-clerical, Transport-moving, Tech-support})
+           If (hours_per_week <= 50.5)
+            If (native_country in {Germany, Japan})
+             Predict: <=50K
+            Else (native_country not in {Germany, Japan})
+             If (capital_gain <= 3120.0)
+              Predict: >50K
+             Else (capital_gain > 3120.0)
+              Predict: <=50K
+           Else (hours_per_week > 50.5)
+            If (hours_per_week <= 80.5)
+             Predict: <=50K
+            Else (hours_per_week > 80.5)
+             Predict: >50K
+      Else (capital_loss > 1740.5)
+       If (capital_loss <= 1978.5)
+        If (age <= 27.5)
+         If (occupation in {Transport-moving})
+          Predict: <=50K
+         Else (occupation not in {Transport-moving})
+          Predict: >50K
+        Else (age > 27.5)
+         If (age <= 48.5)
+          Predict: >50K
+         Else (age > 48.5)
+          If (age <= 51.5)
+           If (capital_loss <= 1894.5)
+            Predict: >50K
+           Else (capital_loss > 1894.5)
+            If (hours_per_week <= 40.5)
+             Predict: <=50K
+            Else (hours_per_week > 40.5)
+             Predict: >50K
+          Else (age > 51.5)
+           Predict: >50K
+       Else (capital_loss > 1978.5)
+        If (capital_loss <= 2192.0)
+         If (age <= 68.5)
+          Predict: <=50K
+         Else (age > 68.5)
+          Predict: >50K
+        Else (capital_loss > 2192.0)
+         If (age <= 23.5)
+          Predict: <=50K
+         Else (age > 23.5)
+          Predict: >50K
+    Else (capital_gain > 4082.5)
+     If (capital_gain <= 6457.5)
+      If (occupation in {Other-service, Farming-fishing, Tech-support})
+       Predict: <=50K
+      Else (occupation not in {Other-service, Farming-fishing, Tech-support})
+       If (education_num <= 10.5)
+        If (age <= 30.5)
+         If (capital_gain <= 4401.0)
+          Predict: >50K
+         Else (capital_gain > 4401.0)
+          If (native_country in {United-States})
+           Predict: <=50K
+          Else (native_country not in {United-States})
+           Predict: >50K
+        Else (age > 30.5)
+         If (workclass in {Self-emp-not-inc, Federal-gov})
+          If (occupation in {Sales})
+           Predict: <=50K
+          Else (occupation not in {Sales})
+           If (age <= 38.5)
+            Predict: <=50K
+           Else (age > 38.5)
+            Predict: >50K
+         Else (workclass not in {Self-emp-not-inc, Federal-gov})
+          If (hours_per_week <= 40.5)
+           If (age <= 41.5)
+            If (occupation in {Craft-repair, Sales, Adm-clerical, Machine-op-inspct})
+             Predict: <=50K
+            Else (occupation not in {Craft-repair, Sales, Adm-clerical, Machine-op-inspct})
+             Predict: >50K
+           Else (age > 41.5)
+            Predict: >50K
+          Else (hours_per_week > 40.5)
+           If (age <= 40.5)
+            If (capital_gain <= 4401.0)
+             If (age <= 33.5)
+              Predict: <=50K
+             Else (age > 33.5)
+              Predict: >50K
+            Else (capital_gain > 4401.0)
+             Predict: >50K
+           Else (age > 40.5)
+            If (occupation in {Craft-repair, Machine-op-inspct})
+             If (workclass in {Private})
+              Predict: <=50K
+             Else (workclass not in {Private})
+              Predict: >50K
+            Else (occupation not in {Craft-repair, Machine-op-inspct})
+             If (age <= 46.5)
+              Predict: <=50K
+             Else (age > 46.5)
+              Predict: >50K
+       Else (education_num > 10.5)
+        Predict: >50K
+     Else (capital_gain > 6457.5)
+      If (age <= 60.5)
+       Predict: >50K
+      Else (age > 60.5)
+       If (occupation in {Other-service, Farming-fishing, Protective-serv})
+        If (capital_gain <= 8151.0)
+         Predict: <=50K
+        Else (capital_gain > 8151.0)
+         If (age <= 61.5)
+          Predict: <=50K
+         Else (age > 61.5)
+          Predict: >50K
+       Else (occupation not in {Other-service, Farming-fishing, Protective-serv})
+        If (relationship in {Wife})
+         If (age <= 63.5)
+          Predict: >50K
+         Else (age > 63.5)
+          Predict: <=50K
+        Else (relationship not in {Wife})
+         If (occupation in {Prof-specialty, Transport-moving})
+          If (education_num <= 8.5)
+           Predict: >50K
+          Else (education_num > 8.5)
+           If (age <= 62.5)
+            Predict: >50K
+           Else (age > 62.5)
+            Predict: <=50K
+         Else (occupation not in {Prof-specialty, Transport-moving})
+          Predict: >50K
+   Else (education_num > 12.5)
+    If (capital_gain <= 6457.5)
+     If (hours_per_week <= 30.5)
+      If (occupation in {Craft-repair, Adm-clerical, Other-service, Machine-op-inspct, Handlers-cleaners, Farming-fishing})
+       If (age <= 69.5)
+        Predict: <=50K
+       Else (age > 69.5)
+        If (age <= 74.5)
+         Predict: >50K
+        Else (age > 74.5)
+         Predict: <=50K
+      Else (occupation not in {Craft-repair, Adm-clerical, Other-service, Machine-op-inspct, Handlers-cleaners, Farming-fishing})
+       If (workclass in {Self-emp-not-inc, Local-gov, State-gov, Self-emp-inc})
+        If (hours_per_week <= 11.5)
+         If (age <= 64.5)
+          Predict: >50K
+         Else (age > 64.5)
+          If (education_num <= 14.5)
+           If (age <= 65.5)
+            Predict: <=50K
+           Else (age > 65.5)
+            Predict: >50K
+          Else (education_num > 14.5)
+           Predict: <=50K
+        Else (hours_per_week > 11.5)
+         If (workclass in {Self-emp-not-inc, Local-gov, State-gov})
+          If (workclass in {Local-gov, State-gov})
+           Predict: <=50K
+          Else (workclass not in {Local-gov, State-gov})
+           If (race in {Black})
+            Predict: >50K
+           Else (race not in {Black})
+            If (age <= 56.5)
+             Predict: <=50K
+            Else (age > 56.5)
+             If (age <= 64.5)
+              Predict: >50K
+             Else (age > 64.5)
+              Predict: <=50K
+         Else (workclass not in {Self-emp-not-inc, Local-gov, State-gov})
+          If (occupation in {Exec-managerial})
+           If (age <= 48.5)
+            Predict: >50K
+           Else (age > 48.5)
+            Predict: <=50K
+          Else (occupation not in {Exec-managerial})
+           Predict: >50K
+       Else (workclass not in {Self-emp-not-inc, Local-gov, State-gov, Self-emp-inc})
+        If (age <= 24.5)
+         Predict: <=50K
+        Else (age > 24.5)
+         If (age <= 67.5)
+          If (capital_gain <= 3120.0)
+           If (occupation in {Exec-managerial, Sales, Transport-moving, Tech-support})
+            If (hours_per_week <= 11.5)
+             Predict: <=50K
+            Else (hours_per_week > 11.5)
+             Predict: >50K
+           Else (occupation not in {Exec-managerial, Sales, Transport-moving, Tech-support})
+            Predict: >50K
+          Else (capital_gain > 3120.0)
+           Predict: <=50K
+         Else (age > 67.5)
+          Predict: <=50K
+     Else (hours_per_week > 30.5)
+      If (capital_loss <= 1740.5)
+       If (age <= 28.5)
+        If (age <= 23.5)
+         Predict: <=50K
+        Else (age > 23.5)
+         If (occupation in {Other-service, Machine-op-inspct, Protective-serv})
+          Predict: <=50K
+         Else (occupation not in {Other-service, Machine-op-inspct, Protective-serv})
+          If (workclass in {Self-emp-not-inc, Local-gov, State-gov})
+           If (education_num <= 13.5)
+            Predict: <=50K
+           Else (education_num > 13.5)
+            If (relationship in {Husband})
+             Predict: <=50K
+            Else (relationship not in {Husband})
+             Predict: >50K
+          Else (workclass not in {Self-emp-not-inc, Local-gov, State-gov})
+           If (hours_per_week <= 61.0)
+            If (workclass in {Self-emp-inc})
+             Predict: >50K
+            Else (workclass not in {Self-emp-inc})
+             If (occupation in {Craft-repair, Transport-moving, Farming-fishing})
+              Predict: >50K
+             Else (occupation not in {Craft-repair, Transport-moving, Farming-fishing})
+              Predict: <=50K
+           Else (hours_per_week > 61.0)
+            Predict: >50K
+       Else (age > 28.5)
+        If (occupation in {Other-service, Machine-op-inspct, Transport-moving, Handlers-cleaners, Farming-fishing})
+         If (native_country in {Mexico, Philippines, Germany, Cuba, China, Peru, Yugoslavia})
+          Predict: <=50K
+         Else (native_country not in {Mexico, Philippines, Germany, Cuba, China, Peru, Yugoslavia})
+          If (native_country in {Canada, Italy, Iran})
+           Predict: >50K
+          Else (native_country not in {Canada, Italy, Iran})
+           If (age <= 36.5)
+            Predict: <=50K
+           Else (age > 36.5)
+            If (race in {Black, Amer-Indian-Eskimo})
+             Predict: <=50K
+            Else (race not in {Black, Amer-Indian-Eskimo})
+             If (workclass in {Self-emp-not-inc})
+              Predict: <=50K
+             Else (workclass not in {Self-emp-not-inc})
+              Predict: >50K
+        Else (occupation not in {Other-service, Machine-op-inspct, Transport-moving, Handlers-cleaners, Farming-fishing})
+         If (capital_loss <= 161.5)
+          If (relationship in {Not-in-family, Own-child, Other-relative})
+           If (age <= 40.5)
+            Predict: <=50K
+           Else (age > 40.5)
+            Predict: >50K
+          Else (relationship not in {Not-in-family, Own-child, Other-relative})
+           If (occupation in {Craft-repair, Sales, Adm-clerical, Tech-support, Protective-serv})
+            If (workclass in {Local-gov, State-gov, Self-emp-inc, Federal-gov})
+             Predict: >50K
+            Else (workclass not in {Local-gov, State-gov, Self-emp-inc, Federal-gov})
+             If (workclass in {Self-emp-not-inc})
+              Predict: <=50K
+             Else (workclass not in {Self-emp-not-inc})
+              Predict: >50K
+           Else (occupation not in {Craft-repair, Sales, Adm-clerical, Tech-support, Protective-serv})
+            If (hours_per_week <= 35.5)
+             If (native_country in {India, England, Taiwan})
+              Predict: <=50K
+             Else (native_country not in {India, England, Taiwan})
+              Predict: >50K
+            Else (hours_per_week > 35.5)
+             If (native_country in {Mexico, Dominican-Republic, Italy, South, Japan, Trinadad&Tobago})
+              Predict: <=50K
+             Else (native_country not in {Mexico, Dominican-Republic, Italy, South, Japan, Trinadad&Tobago})
+              Predict: >50K
+         Else (capital_loss > 161.5)
+          If (occupation in {Craft-repair, Exec-managerial, Adm-clerical})
+           Predict: <=50K
+          Else (occupation not in {Craft-repair, Exec-managerial, Adm-clerical})
+           Predict: >50K
+      Else (capital_loss > 1740.5)
+       If (occupation in {Transport-moving})
+        Predict: <=50K
+       Else (occupation not in {Transport-moving})
+        If (native_country in {Iran})
+         Predict: <=50K
+        Else (native_country not in {Iran})
+         If (workclass in {Federal-gov})
+          If (age <= 44.5)
+           Predict: >50K
+          Else (age > 44.5)
+           Predict: <=50K
+         Else (workclass not in {Federal-gov})
+          If (capital_loss <= 1978.5)
+           Predict: >50K
+          Else (capital_loss > 1978.5)
+           If (capital_loss <= 2022.0)
+            Predict: <=50K
+           Else (capital_loss > 2022.0)
+            If (education_num <= 15.5)
+             Predict: >50K
+            Else (education_num > 15.5)
+             If (age <= 55.5)
+              Predict: <=50K
+             Else (age > 55.5)
+              Predict: >50K
+    Else (capital_gain > 6457.5)
+     Predict: >50K
